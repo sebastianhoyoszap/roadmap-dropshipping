@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap Dropshipping Colombia — De cero a primera venta</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7c6ff7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Roadmap DS">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0c0c0e;
+      --surface: #18181c;
+      --surface2: #222228;
+      --surface3: #2a2a32;
+      --border: #2a2a32;
+      --text: #f0f0f5;
+      --text2: #8e8e9e;
+      --text3: #4a4a5a;
+      --accent: #7c6ff7;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --orange: #fb923c;
+      --red: #f87171;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: rgba(24,24,28,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    .topbar .sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .global-progress { display: flex; align-items: center; gap: 10px; }
+    .prog-ring-wrap { position: relative; width: 44px; height: 44px; }
+    .prog-ring-wrap svg { transform: rotate(-90deg); }
+    .prog-ring-wrap .pct {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--accent);
+    }
+    .prog-labels { font-size: 12px; color: var(--text2); }
+    .prog-labels strong { color: var(--text); font-size: 15px; display: block; }
+    .btn { padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; border: 1px solid; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text2); }
+    .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+
+    /* LAYOUT */
+    .layout {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 24px 80px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+
+    /* SIDEBAR */
+    .sidebar { position: sticky; top: 90px; }
+    .sidebar-title { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; padding: 0 4px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 10px;
+      cursor: pointer; margin-bottom: 3px;
+      transition: all 0.15s; text-decoration: none;
+      color: var(--text2); font-size: 13px;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
+    .nav-item.active { background: var(--surface2); border-color: var(--border); color: var(--text); }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .nav-progress { margin-left: auto; font-size: 11px; color: var(--text3); }
+    .nav-check { margin-left: auto; color: var(--green); font-size: 14px; }
+
+    /* CONTENT */
+    .content { min-width: 0; }
+
+    /* PHASE */
+    .phase { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .phase-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 22px; cursor: pointer;
+      background: var(--surface);
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .phase-header:hover { background: var(--surface2); }
+    .phase-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; flex-shrink: 0;
+    }
+    .phase-info { flex: 1; min-width: 0; }
+    .phase-title { font-size: 15px; font-weight: 700; }
+    .phase-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+    .phase-stats { display: flex; align-items: center; gap: 10px; }
+    .phase-bar-outer { width: 80px; height: 4px; background: var(--surface3); border-radius: 99px; overflow: hidden; }
+    .phase-bar-inner { height: 100%; border-radius: 99px; transition: width 0.4s; }
+    .phase-count { font-size: 12px; color: var(--text3); white-space: nowrap; }
+    .phase-chevron { color: var(--text3); transition: transform 0.2s; flex-shrink: 0; }
+    .phase-header.open .phase-chevron { transform: rotate(180deg); }
+
+    .phase-body { display: none; background: var(--bg); border-top: 1px solid var(--border); }
+    .phase-body.open { display: block; }
+
+    /* SECTION dentro de phase */
+    .section { padding: 16px 22px; border-bottom: 1px solid rgba(42,42,50,0.6); }
+    .section:last-child { border-bottom: none; }
+    .section-title { font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+
+    /* TASK */
+    .task {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(42,42,50,0.4);
+    }
+    .task:last-child { border-bottom: none; }
+    .task-check {
+      width: 20px; height: 20px; border: 2px solid var(--border);
+      border-radius: 6px; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; margin-top: 1px;
+    }
+    .task-check:hover { border-color: var(--accent); background: rgba(124,111,247,0.1); }
+    .task-check.checked { background: var(--accent); border-color: var(--accent); }
+    .task-check.checked::after { content: '✓'; color: white; font-size: 11px; font-weight: 800; }
+    .task-content { flex: 1; }
+    .task-label { font-size: 13px; color: var(--text); line-height: 1.5; transition: color 0.15s; }
+    .task-label.checked { color: var(--text3); text-decoration: line-through; }
+    .task-tip { font-size: 12px; color: var(--text3); margin-top: 3px; line-height: 1.4; }
+    .tag {
+      display: inline-block; font-size: 10px; font-weight: 600;
+      padding: 2px 7px; border-radius: 99px; margin-left: 6px;
+      vertical-align: middle; white-space: nowrap;
+    }
+    .t-imp { background: rgba(251,191,36,0.12); color: var(--yellow); }
+    .t-tool { background: rgba(96,165,250,0.12); color: var(--blue); }
+    .t-warn { background: rgba(248,113,113,0.12); color: var(--red); }
+    .t-ok { background: rgba(52,211,153,0.12); color: var(--green); }
+    .t-now { background: rgba(124,111,247,0.15); color: #a78bfa; }
+
+    /* STATUS BADGE */
+    .phase-status {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+    }
+
+    /* NOTES */
+    .notes-wrap {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .notes-head {
+      background: var(--surface);
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    textarea {
+      width: 100%; background: var(--surface);
+      border: none; color: var(--text2);
+      padding: 14px 18px; font-size: 13px;
+      font-family: inherit; resize: vertical;
+      min-height: 80px; outline: none; line-height: 1.6;
+    }
+    textarea::placeholder { color: var(--text3); }
+
+    /* COMPLETED BANNER */
+    .done-banner {
+      display: none;
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--green);
+      margin-top: 20px;
+      text-align: center;
+    }
+    .done-banner.show { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1>🗺️ Roadmap Dropshipping Colombia — De cero a primera venta</h1>
+      <div class="sub">Extractor de leche Transformation · COD · Dropi</div>
+    </div>
+    <div class="topbar-right">
+      <div class="global-progress">
+        <div class="prog-ring-wrap">
+          <svg width="44" height="44" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="var(--surface3)" stroke-width="4"/>
+            <circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="4"
+              stroke-dasharray="113" stroke-dashoffset="113" id="ringCircle"
+              stroke-linecap="round"/>
+          </svg>
+          <div class="pct" id="ringPct">0%</div>
+        </div>
+        <div class="prog-labels">
+          <strong id="globalDone">0</strong>
+          <span id="globalTotal">de 0 tareas</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost" onclick="resetAll()">↺ Resetear</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Fases del proceso</div>
+    <div id="sidebarNav"></div>
+    <div style="margin-top:16px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text3);line-height:1.6">
+      <strong style="color:var(--text2);display:block;margin-bottom:4px">💡 Cómo usar</strong>
+      Marca cada tarea al completarla. El progreso se guarda automáticamente. Verde = fase completa.
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="content" id="phasesContainer">
+
+    <!-- ═══════════════════════════════════════
+         FASE 0: SETUP INICIAL
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-0" data-color="#60a5fa">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(96,165,250,0.15);color:#60a5fa">0</div>
+        <div class="phase-info">
+          <div class="phase-title">⚙️ Setup inicial — Plataformas y herramientas</div>
+          <div class="phase-sub">Cuentas, apps y configuraciones base · Solo se hace una vez</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#60a5fa;width:0%" id="bar-0"></div></div>
+          <div class="phase-count" id="cnt-0">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Cuentas esenciales</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear cuenta en Dropi y completar perfil <span class="tag t-tool">Dropi</span></div><div class="task-tip">dropi.co · Verificar identidad · Conectar método de pago para pagar productos</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear tienda en Shopify y elegir plan <span class="tag t-tool">Shopify</span></div><div class="task-tip">Plan básico $29 USD/mes · Puedes empezar con trial de 3 días gratis</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear cuenta de Business Manager en Meta <span class="tag t-tool">Meta</span></div><div class="task-tip">business.facebook.com · Necesario para correr ads · Agrega método de pago</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear cuenta de TikTok for Business <span class="tag t-tool">TikTok</span></div><div class="task-tip">ads.tiktok.com · Para ads TikTok · La cuenta orgánica va por separado</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Descargar e instalar CapCut <span class="tag t-tool">CapCut</span></div><div class="task-tip">Gratis · Para editar videos de producto · Disponible en PC y celular</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Configurar WhatsApp Business con número dedicado</div><div class="task-tip">Foto de perfil profesional · Nombre del negocio · Mensaje de bienvenida automático · Catálogo de producto</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Configuración Shopify base</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Instalar tema Sense y configurar colores/tipografías</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Comprar y conectar dominio propio <span class="tag t-imp">importante</span></div><div class="task-tip">Da más confianza que mitienda.myshopify.com · ~$15 USD/año en Namecheap o Google Domains</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Instalar y configurar Releasit COD Form <span class="tag t-tool">Releasit</span></div><div class="task-tip">Permite pago contra entrega en Shopify · Configurar campos: nombre, teléfono, dirección, ciudad</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear páginas legales: Política de privacidad · Términos de servicio · Política de devoluciones</div><div class="task-tip">Shopify las genera automáticamente en Configuración → Políticas. Personaliza con tu garantía de 10 días.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Configurar email de tienda y notificaciones de pedido</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Hacer pedido de prueba para verificar que Releasit COD funciona <span class="tag t-imp">no saltear</span></div><div class="task-tip">Crea un producto de $1 · Haz la compra · Verifica que llega el pedido a Dropi y tú recibes la notificación</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 1: BÚSQUEDA Y VALIDACIÓN DE PRODUCTO
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-1" data-color="#f472b6">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(244,114,182,0.15);color:#f472b6">1</div>
+        <div class="phase-info">
+          <div class="phase-title">🔍 Búsqueda y validación de producto</div>
+          <div class="phase-sub">Encontrar un producto con demanda real, margen viable y diferenciación posible</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#f472b6;width:0%" id="bar-1"></div></div>
+          <div class="phase-count" id="cnt-1">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Criterios antes de escoger</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Verificar en Dropi que el producto tiene stock suficiente y tiempo de entrega aceptable (<7 días)</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Confirmar margen bruto >45%: Precio venta − costo producto − envío − 25% rechazo <span class="tag t-imp">crítico</span></div><div class="task-tip">Fórmula: (Precio × 0.75) − costo producto − envío ($12K) > 45% del precio. Si no cierra: descarta.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Verificar rango de precio: idealmente entre $60.000 y $150.000 COP (zona impulso COD)</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Confirmar que el beneficio del producto es VISIBLE en video en menos de 10 segundos</div><div class="task-tip">Si no se puede demostrar visualmente → costo de ads sube. Evitar productos abstractos.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Verificar que NO es producto de talla/medida (ropa, zapatos → rechazo >40%)</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Validación de demanda</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Buscar en Facebook Ads Library Colombia → ¿hay 3+ competidores con ads activos >30 días? <span class="tag t-imp">señal clave</span></div><div class="task-tip">facebook.com/ads/library · País: Colombia · Categoría: Todos. Si hay competidores con muchos ads = mercado validado, no saturado.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Buscar en TikTok el producto → ¿hay videos con >50K vistas en los últimos 30 días?</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Revisar Amazon/MercadoLibre · ¿tiene reviews con quejas claras? → son dolores que tu ad puede atacar</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Confirmar que hay al menos 1 competidor con landing page en Shopify (valida formato de venta)</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Decisión</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Producto pasa TODOS los criterios → importar desde Dropi a Shopify <span class="tag t-ok">go</span></div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Anotar en notas: precio de venta elegido, costo Dropi, margen bruto calculado, razón de elección</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 2: ANÁLISIS DE MERCADO (7 MALETAS)
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-2" data-color="#a78bfa">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(167,139,250,0.15);color:#a78bfa">2</div>
+        <div class="phase-info">
+          <div class="phase-title">🧳 Análisis de mercado — Las 7 Maletas</div>
+          <div class="phase-sub">Entender al cliente, la competencia y los ángulos de venta antes de crear nada</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#a78bfa;width:0%" id="bar-2"></div></div>
+          <div class="phase-count" id="cnt-2">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Las 7 maletas (una por una)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 1 — Público: definir quién compra (edad, situación, dolor principal, dónde está)</div><div class="task-tip">Ej: Mamás lactantes 20–38 · Bebé 0–12 meses · Colombia · Intereses: maternidad, bebés, lactancia</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 2 — Problema: identificar los 5 dolores reales (Amazon reviews + ads Colombia)</div><div class="task-tip">Busca 1★ y 2★ en Amazon de la categoría · Lee los comentarios de ads de competidores · Anota en lenguaje del cliente, no técnico</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 3 — Solución: escribir qué solución ideal tiene el cliente en la cabeza</div><div class="task-tip">"Quiero X que no tenga Y, no me haga Z, y me permita W". Esto es tu copy base.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 4 — Diferenciales: listar qué hace TU producto mejor que los 3 competidores principales</div><div class="task-tip">Tabla comparativa: tu producto vs competidor A, B, C. ¿Qué tienes que ellos no mencionan?</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 5 — Testimonios: reunir social proof disponible (Amazon, reviews categoría, foros)</div><div class="task-tip">Sin testimonios propios al inicio → usa reviews de la misma categoría del producto</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 6 — Objeciones: listar las 7 razones por las que NO compran y la respuesta a cada una</div><div class="task-tip">Fuentes: comentarios de ads competidores + Amazon reviews 1-2 estrellas + intuición de precio/confianza</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">🧳 Maleta 7 — Garantía: definir garantía clara y reformularla en positivo (no como obstáculo)</div><div class="task-tip">"Compra protegida 10 días" no "envía video con todas las piezas en 10 días". Misma garantía, diferente percepción.</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Análisis de competencia (Ads Library)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Identificar los 5 competidores más activos en Colombia con sus precios</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Copiar los hooks (primeras 2–3 líneas) de los 10 ads más repetidos de competidores</div><div class="task-tip">Los ads que se repiten mucho = están convirtiendo. Los hooks que usan = modelos para los tuyos.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Identificar el "gap" de comunicación: ¿qué NO está diciendo ningún competidor sobre el producto?</div><div class="task-tip">Ej: ninguno menciona materiales reales, todos usan copy genérico → ahí está tu diferenciación</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Hacer mapa de precios del mercado y decidir posicionamiento de precio</div><div class="task-tip">¿Quieres ser el más barato, el premium, o en el medio? Cada opción tiene implicaciones de copy.</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Output del análisis</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Escribir el posicionamiento en 1 frase: "Para [quién], el extractor [nombre] es la mejor opción porque [diferencial único]"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Listar 5 hooks potenciales basados en los dolores reales identificados</div><div class="task-tip">Hook = las primeras 3 palabras/seg del video o las primeras 2 líneas del texto del ad. Es lo más importante.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 3: PÁGINA DE PRODUCTO
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-3" data-color="#34d399">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(52,211,153,0.15);color:#34d399">3</div>
+        <div class="phase-info">
+          <div class="phase-title">🛍️ Página de producto en Shopify</div>
+          <div class="phase-sub">La landing page que convierte el tráfico en pedidos COD</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#34d399;width:0%" id="bar-3"></div></div>
+          <div class="phase-count" id="cnt-3">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Imágenes y video — Proceso paso a paso</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 1 — Verificar cumplimiento de normativas Meta Ads y TikTok Ads <span class="tag t-warn">antes de crear nada</span></div><div class="task-tip">Meta: sin claims de salud no comprobados, sin "antes/después", sin texto >20% en imagen, sin urgencia falsa. TikTok: sin contenido engañoso, sin claims médicos, evitar palabras como "cura", "elimina dolor". Revisar: facebook.com/policies/ads y ads.tiktok.com/help/</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 2 — Crear la página de producto con estructura y copy completo <span class="tag t-now">base de todo</span></div><div class="task-tip">Completar primero el copy (título, beneficios, FAQ, garantía) antes de subir imágenes. El copy define qué imágenes necesitas.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 3 — Crear imágenes del carrusel: Hero · Dolores · Beneficios · Oferta/precio · Envío y garantía · Testimonios</div><div class="task-tip">Hero: producto limpio sobre fondo blanco o lifestyle. Dolores: texto corto + ícono del problema. Beneficios: una imagen por beneficio clave. Oferta: precio + tachado + contra entrega. Envío: "Envío gratis · Pago al recibir". Herramientas: Canva, Adobe Express (gratis).</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 4 — Comprimir todas las imágenes a &lt;200KB en formato .webp <span class="tag t-imp">velocidad de carga</span></div><div class="task-tip">Herramientas gratis: squoosh.app (recomendado) o tinypng.com. Exportar en .webp. La primera imagen del carrusel comprimir a &lt;100KB — es la que carga primero en móvil.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 5 — Preparar videos y GIFs del producto en uso</div><div class="task-tip">Video: 15–30 seg, mostrar el producto funcionando. GIF: demostración rápida de 1 función clave (ej: cómo se coloca). Editar en CapCut. GIF desde video: ezgif.com. Verificar que no violan normativas del paso 1 antes de subir.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Paso 6 — Subir todo a Shopify en el orden correcto <span class="tag t-ok">último paso</span></div><div class="task-tip">Orden carrusel: 1. Hero · 2. Video/GIF · 3. Dolores · 4. Beneficios · 5. Oferta · 6. Envío · 7. Testimonios. Alt text en cada imagen con keyword: "extractor de leche inalámbrico Colombia". Verificar en móvil que carga rápido y se ve bien.</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Copy y estructura</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Escribir título del producto: beneficio principal, no nombre técnico</div><div class="task-tip">❌ "Extractor de leche eléctrico modelo X" ✅ "Extractor Inalámbrico — Lacta con libertad, sin cables ni pausas"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección Hero: precio visible + CTA "Pedir ahora — Pago contra entrega" + confianza (envío gratis, garantía)</div><div class="task-tip">Precio + CTA deben estar visibles sin scroll en celular. El 70% del tráfico llega desde móvil.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección Beneficios: 3–5 beneficios en lenguaje del cliente (no specs técnicas)</div><div class="task-tip">✅ "Sin cables — trabaja, cocina y cuida a tu bebé mientras extraes" ❌ "Motor inalámbrico de 180ml"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección Especificaciones: tabla con datos técnicos reales (modos, niveles, batería, materiales)</div><div class="task-tip">Para compradores racionales que necesitan datos. Batería 1200mAh, 3 modos, 9 niveles, silicona grado alimenticio.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección FAQ: responder las 7 objeciones principales de la Maleta 6</div><div class="task-tip">Formato pregunta/respuesta · Objeción #1: ¿La succión es fuerte? Objeción #2: ¿Me va a doler? etc.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección Garantía: "Tu compra está protegida" — reformulada en positivo</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Sección Testimonios: placeholder con reviews de categoría hasta conseguir testimonios propios</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">CTA final: "Pedir mi extractor ahora" + precio + contra entrega + envío gratis</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Revisión técnica</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Revisar en celular: ¿precio y CTA visibles sin scroll? ¿carga rápido? ¿botón fácil de tocar?</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Instalar el pixel de Meta en Shopify y verificar que dispara eventos (ViewContent, AddToCart, Purchase)</div><div class="task-tip">Usar Meta Pixel Helper (extensión Chrome) para verificar · Sin pixel no puedes optimizar ads por compra</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Hacer 1 pedido de prueba completo y confirmar que los datos llegan correctamente a Dropi</div><div class="task-tip">Nombre, teléfono, dirección, ciudad · Si algo falla aquí, pierdes ventas reales después</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 4: CREATIVOS Y CONTENIDO
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-4" data-color="#fb923c">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(251,146,60,0.15);color:#fb923c">4</div>
+        <div class="phase-info">
+          <div class="phase-title">🎨 Creativos y contenido</div>
+          <div class="phase-sub">Los videos y textos que generan tráfico — lo que más impacta el CPV</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#fb923c;width:0%" id="bar-4"></div></div>
+          <div class="phase-count" id="cnt-4">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Brief de creativos (antes de grabar)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Definir los 4 ángulos a testear: Libertad · Precio ancla · Silencioso · Demo modos</div><div class="task-tip">Cada ángulo ataca un dolor diferente. Nunca testees el mismo ángulo en 2 creativos al mismo tiempo.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Escribir el hook (primeras 3 seg o primeras 2 líneas) de cada creativo antes de editarlo <span class="tag t-imp">lo más importante</span></div><div class="task-tip">Si el hook no para el scroll en 2 seg → nadie ve el resto. Escríbelo primero, luego graba/edita.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Definir el CTA de cada creativo (WhatsApp, link bio, "escribe YA")</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Producción de creativos (mínimo para lanzar)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Video #1 — Libertad: mamá usando extractor mientras hace otra actividad (con videos/imágenes proveedor + CapCut)</div><div class="task-tip">Hook: "¿Sigues atada al cable mientras tu bebé llora?" · Mostrar libertad visualmente · CTA: link en bio</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Video #2 — Precio ancla: "BabyManía cobra $260.000 por esto. Nosotros $109.900."</div><div class="task-tip">Mostrar producto · Mismo producto, precio honesto · Alto CTR en Colombia</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Video #3 — Demo modos: explicar los 3 modos con texto overlay sobre imágenes del producto</div><div class="task-tip">Maleta 4: diferencial que ningún competidor comunica bien. Educa y diferencia.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Imagen estática #1: producto + "3 modos / 9 niveles / 1200 mAh" + precio + contra entrega</div><div class="task-tip">Para ads de imagen en Meta · Texto claro, fondo limpio · No más de 20% texto en la imagen</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Copy de anuncios (texto principal del ad)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Escribir copy completo Ad #1: hook emocional + historia + diferenciales + precio + garantía + CTA</div><div class="task-tip">Guía en el brief: "Yo lo pasé muy mal con mi primer extractor... Ahora uso el Transformation..."</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Escribir copy corto Ad #2 (solo para WhatsApp): 3–4 líneas · hook · precio · contra entrega · WhatsApp link</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Revisar que ningún copy use los términos prohibidos: "el mejor", "garantía sujeta a condiciones", "apto para todos"</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 5: WHATSAPP Y SCRIPT DE VENTAS
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-5" data-color="#34d399">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(52,211,153,0.15);color:#34d399">5</div>
+        <div class="phase-info">
+          <div class="phase-title">💬 WhatsApp — Script de ventas y cierre</div>
+          <div class="phase-sub">El canal de conversión principal con presupuesto ajustado · Tasa de cierre 30–50%</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#34d399;width:0%" id="bar-5"></div></div>
+          <div class="phase-count" id="cnt-5">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Configuración</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Configurar mensaje de bienvenida automático (responde al instante cuando escriben fuera de horario)</div><div class="task-tip">"Hola 👋 Gracias por escribirnos. Te respondemos en los próximos minutos. Si quieres info del extractor, escríbenos 'PRECIO'."</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear etiquetas en WhatsApp Business: "Nuevo lead" · "Interesado" · "Pedido creado" · "Rechazado"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear catálogo del producto en WhatsApp Business con foto, descripción y precio</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Script de ventas (guardar como respuestas rápidas)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Mensaje 1 — Bienvenida + confirmar interés</div><div class="task-tip">"Hola [nombre] 👋 Claro, con gusto te cuento sobre el extractor. ¿Lo necesitas para uso en casa, en el trabajo o los dos?"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Mensaje 2 — Pitch de producto (personalizado según respuesta)</div><div class="task-tip">"Perfecto. El extractor Transformation es inalámbrico — cabe dentro del brasier. Tiene 3 modos y silicona grado alimenticio. Queda a $109.900 con envío gratis a [ciudad], pago cuando llegue. ¿Te lo enviamos hoy?"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Mensaje 3 — Manejo de objeción "está muy caro"</div><div class="task-tip">"Entiendo 🤍 Para que veas el valor: en BabyManía el mismo extractor está a $259.900. A $109.900 es prácticamente el mismo producto, con garantía de 10 días. ¿Qué ciudad estás?"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Mensaje 4 — Cierre (pedir datos de envío)</div><div class="task-tip">"Listo, te lo separamos. Solo necesito: nombre completo · dirección exacta · ciudad · barrio. Lo creamos hoy y llega en [X días]."</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Mensaje 5 — Seguimiento (si no responde en 24h)</div><div class="task-tip">"Hola [nombre], ¿pudiste ver la info del extractor? Solo te aviso que tenemos stock limitado esta semana 🤱"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Guardar los 5 mensajes como Respuestas Rápidas en WhatsApp Business</div><div class="task-tip">Ajustes → Herramientas de empresa → Respuestas rápidas. Escríbelas con / para usarlas rápido.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 6: TRÁFICO ORGÁNICO TIKTOK
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-6" data-color="#60a5fa">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(96,165,250,0.15);color:#60a5fa">6</div>
+        <div class="phase-info">
+          <div class="phase-title">📱 Tráfico orgánico — TikTok</div>
+          <div class="phase-sub">Validar creativos sin gastar en ads · Objetivo: 15K vistas o 3% engagement</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#60a5fa;width:0%" id="bar-6"></div></div>
+          <div class="phase-count" id="cnt-6">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Setup de cuenta TikTok orgánico</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear cuenta TikTok del negocio (nombre de marca, foto de perfil, bio con link de WhatsApp)</div><div class="task-tip">Bio: "Extractor inalámbrico 🤱 Envío gratis 🇨🇴 Pago contra entrega · Link: wa.me/tu_número"</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Ver 20–30 videos de competidores y de la categoría para entender formatos que funcionan</div><div class="task-tip">Busca: "extractor de leche", "sacaleche", "lactancia materna colombia" · Anota los hooks más usados</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Publicación y validación</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Publicar Video #1 (Libertad) en TikTok y anotar métricas a las 24h y 72h</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Publicar Video #2 (Precio ancla) y comparar engagement con Video #1</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Publicar Video #3 (Demo modos) y comparar</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Responder TODOS los comentarios en las primeras 2 horas de publicación <span class="tag t-imp">importante</span></div><div class="task-tip">TikTok premia la actividad en las primeras horas · Cada respuesta = más alcance</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Identificar el video con mejor watch time % → hacer 2 variaciones de ese ángulo</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Criterio para pasar a Paid Ads</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Al menos 1 video supera 15.000 vistas Y hay comentarios de mamás preguntando precio/link → listo para ads <span class="tag t-ok">señal go</span></div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Si a los 7 días ningún video pasa 5.000 vistas → cambiar hook de todos los videos y repetir</div><div class="task-tip">El problema siempre es el hook. Cambia solo los primeros 3 segundos, mantén el resto.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 7: PAID ADS - META
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-7" data-color="#fbbf24">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(251,191,36,0.15);color:#fbbf24">7</div>
+        <div class="phase-info">
+          <div class="phase-title">🎯 Paid Ads — Meta (Facebook + Instagram)</div>
+          <div class="phase-sub">Estructura ABO para testear · Objetivo: primera venta con CPV < $55.000</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#fbbf24;width:0%" id="bar-7"></div></div>
+          <div class="phase-count" id="cnt-7">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Setup previo (solo una vez)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear página de Facebook del negocio y conectarla al Business Manager</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Instalar pixel de Meta en Shopify y verificar que eventos ViewContent y Purchase se disparan <span class="tag t-imp">crítico</span></div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Subir creativos al administrador de anuncios (videos + imágenes)</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Agregar método de pago al Business Manager y verificar límite de gasto</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Estructura de campaña ABO (Fase de testing)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear campaña ABO · Objetivo: Mensajes (WhatsApp) o Conversiones (compra) <span class="tag t-imp">presupuesto ajustado → Mensajes</span></div><div class="task-tip">Con pixel sin datos → Mensajes a WhatsApp convierte más barato. Con 30+ compras → cambia a Conversiones.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Adset 1: Mujeres 20–38 · Intereses: lactancia materna, maternidad, bebés 0-1 año · $30.000–$50.000/día</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Adset 2: Mujeres 22–38 · Broad (sin intereses) · Mismo presupuesto</div><div class="task-tip">Broad funciona bien cuando el creativo es muy específico. Meta encuentra al público solo.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Adset 3: Retargeting · Visitaron la página del producto sin comprar · $20.000/día</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">En cada adset: subir 2–3 creativos (el algoritmo elige el mejor) <span class="tag t-imp">no subir 1 solo</span></div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Lanzar campaña y NO TOCAR por 7 días · Solo observar · Evaluar en día 8 <span class="tag t-warn">no impacientar</span></div><div class="task-tip">El error #1 de principiantes es pausar/modificar ads antes de los 7 días. El algoritmo necesita datos.</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Evaluación día 8</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Pausar adsets con CPV > $55.000 Y menos de 3 conversaciones relevantes</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Duplicar adsets con CPV < $35.000 y subir presupuesto 20%</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear 1 nuevo creativo variando SOLO el hook del mejor adset</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 8: PRIMERA VENTA Y POSTVENTA
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-8" data-color="#f87171">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(248,113,113,0.15);color:#f87171">8</div>
+        <div class="phase-info">
+          <div class="phase-title">🎉 Primera venta y gestión de pedidos</div>
+          <div class="phase-sub">Del pedido confirmado al producto entregado · Reducir rechazo al máximo</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#f87171;width:0%" id="bar-8"></div></div>
+          <div class="phase-count" id="cnt-8">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Proceso por cada pedido</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Confirmar datos del cliente en WhatsApp antes de crear pedido en Dropi (reduce rechazos)</div><div class="task-tip">"Confirmo tu pedido: [nombre], [dirección], [ciudad], [barrio]. ¿Es correcto?" Si confirma → crear pedido.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear el pedido en Dropi con todos los datos correctos</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Enviar número de guía al cliente en WhatsApp (genera confianza y reduce rechazo)</div><div class="task-tip">"Listo 🎉 Tu extractor ya está en camino. Tu guía de envío es [número]. Llega en [X] días a [ciudad]."</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Hacer seguimiento al pedido a los 3 días si no ha llegado</div><div class="task-tip">"Hola [nombre], ¿recibiste tu extractor? Cualquier duda estamos aquí 🤱"</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Post-entrega (reducir rechazo + conseguir testimonios)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Contactar cliente 1 día después de entrega para confirmar satisfacción</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Pedir testimonio en video de 30 seg a cambio de $5.000 descuento próxima compra <span class="tag t-imp">prioridad</span></div><div class="task-tip">Meta: 3–5 testimonios en los primeros 30 días. Sin esto no puedes escalar ads con confianza.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Registrar cada pedido en tabla: fecha · ciudad · entregado/rechazado · causa del rechazo</div><div class="task-tip">Con 10+ datos empiezas a ver patrones. Ej: cierta ciudad tiene más rechazos = considera excluirla.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Calcular tasa de rechazo real semanalmente y ajustar proyección de margen neto</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FASE 9: OPTIMIZACIÓN Y ESCALA
+    ═══════════════════════════════════════ -->
+    <div class="phase" id="phase-9" data-color="#a78bfa">
+      <div class="phase-header open" onclick="togglePhase(this)">
+        <div class="phase-num" style="background:rgba(167,139,250,0.15);color:#a78bfa">9</div>
+        <div class="phase-info">
+          <div class="phase-title">📈 Optimización y escala</div>
+          <div class="phase-sub">Con 20+ ventas y ROAS ≥ 3.0 → pasar de ABO a CBO y escalar</div>
+        </div>
+        <div class="phase-stats">
+          <div class="phase-bar-outer"><div class="phase-bar-inner" style="background:#a78bfa;width:0%" id="bar-9"></div></div>
+          <div class="phase-count" id="cnt-9">0/0</div>
+        </div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body open">
+        <div class="section">
+          <div class="section-title">Condiciones para escalar (verificar antes de escalar)</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Pixel tiene 30+ eventos de compra registrados</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Al menos 1 adset ABO con ROAS ≥ 3.0 sostenido por 7 días</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Tasa de rechazo estabilizada y conocida (< 30% idealmente)</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Al menos 3 testimonios reales disponibles para usar en nuevos creativos</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Pasos de escala</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear campaña CBO con los adsets ganadores de ABO · Budget total: $150.000–$300.000/día</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear Lookalike Audience 1% de lista de compradores y testear en nuevo adset</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Subir presupuesto CBO máximo 20–30% cada 3–4 días si ROAS se mantiene</div><div class="task-tip">Nunca +30% de golpe. El algoritmo necesita adaptarse al nuevo volumen.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Crear creativos UGC con testimonios reales recibidos → mayor conversión que producto solo</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Evaluar bundle: extractor + biberón + bolsas almacenamiento → ticket promedio $139.900–$159.900</div><div class="task-tip">Mismo costo de adquisición, más margen por pedido. Estrategia de Lo Tienes Kids.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Si frecuencia del ad > 2.5 → crear nuevo creativo antes de subir más presupuesto</div><div class="task-tip">Frecuencia alta = fatiga de audiencia = CPV sube. El creativo se quema, no la audiencia.</div></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Siguiente producto</div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Con el extractor estabilizado (>20 ventas/semana), empezar búsqueda de Producto #2</div><div class="task-tip">Nunca escales 2 productos al mismo tiempo sin tener el primero estable. Uno a la vez.</div></div></div>
+          <div class="task"><div class="task-check" onclick="check(this)"></div><div class="task-content"><div class="task-label">Volver a Fase 1 con el nuevo producto y repetir el proceso completo</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTAS -->
+    <div class="notes-wrap">
+      <div class="notes-head">📝 Notas generales del proyecto</div>
+      <textarea id="projectNotes" placeholder="Aprendizajes clave, decisiones importantes, ideas para creativos, datos del proveedor..."></textarea>
+    </div>
+
+    <div class="done-banner" id="doneBanner">
+      🎉 ¡Roadmap completo! Tienes todas las herramientas para escalar. Ahora el trabajo es consistencia diaria.
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ─── STATE ───
+  let state = JSON.parse(localStorage.getItem('roadmap_v2') || '{}');
+
+  // ─── INIT ───
+  function init() {
+    buildSidebar();
+    loadState();
+    updateAll();
+  }
+
+  // ─── TOGGLE PHASE ───
+  function togglePhase(header) {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  // ─── CHECK ───
+  function check(el) {
+    el.classList.toggle('checked');
+    const label = el.nextElementSibling.querySelector('.task-label');
+    label.classList.toggle('checked');
+    updateAll();
+    saveState();
+  }
+
+  // ─── UPDATE ALL ───
+  function updateAll() {
+    let totalAll = 0, doneAll = 0;
+    document.querySelectorAll('.phase').forEach(phase => {
+      const id = phase.id.replace('phase-', '');
+      const checks = phase.querySelectorAll('.task-check');
+      const done = phase.querySelectorAll('.task-check.checked');
+      const t = checks.length, d = done.length;
+      totalAll += t; doneAll += d;
+      const pct = t > 0 ? (d / t) * 100 : 0;
+      const bar = document.getElementById('bar-' + id);
+      const cnt = document.getElementById('cnt-' + id);
+      if (bar) bar.style.width = pct + '%';
+      if (cnt) cnt.textContent = `${d}/${t}`;
+    });
+    // Global ring
+    const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+    const circumference = 113;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById('ringCircle').style.strokeDashoffset = offset;
+    document.getElementById('ringPct').textContent = pct + '%';
+    document.getElementById('globalDone').textContent = doneAll;
+    document.getElementById('globalTotal').textContent = `de ${totalAll} tareas`;
+    updateSidebar();
+    // Done banner
+    document.getElementById('doneBanner').classList.toggle('show', pct === 100);
+  }
+
+  // ─── SIDEBAR ───
+  function buildSidebar() {
+    const phases = [
+      { id: 0, label: '⚙️ Setup inicial', color: '#60a5fa' },
+      { id: 1, label: '🔍 Búsqueda producto', color: '#f472b6' },
+      { id: 2, label: '🧳 Análisis mercado', color: '#a78bfa' },
+      { id: 3, label: '🛍️ Página producto', color: '#34d399' },
+      { id: 4, label: '🎨 Creativos', color: '#fb923c' },
+      { id: 5, label: '💬 WhatsApp ventas', color: '#34d399' },
+      { id: 6, label: '📱 TikTok orgánico', color: '#60a5fa' },
+      { id: 7, label: '🎯 Meta Ads', color: '#fbbf24' },
+      { id: 8, label: '🎉 Primera venta', color: '#f87171' },
+      { id: 9, label: '📈 Escala', color: '#a78bfa' },
+    ];
+    const nav = document.getElementById('sidebarNav');
+    nav.innerHTML = phases.map(p => `
+      <a class="nav-item" href="#phase-${p.id}" onclick="scrollToPhase(${p.id})">
+        <span class="nav-dot" style="background:${p.color}"></span>
+        <span>${p.label}</span>
+        <span class="nav-progress" id="nav-${p.id}"></span>
+      </a>
+    `).join('');
+  }
+
+  function updateSidebar() {
+    document.querySelectorAll('.phase').forEach(phase => {
+      const id = phase.id.replace('phase-', '');
+      const checks = phase.querySelectorAll('.task-check');
+      const done = phase.querySelectorAll('.task-check.checked');
+      const t = checks.length, d = done.length;
+      const el = document.getElementById('nav-' + id);
+      if (!el) return;
+      if (d === t && t > 0) {
+        el.textContent = '✅';
+        el.style.color = 'var(--green)';
+      } else {
+        el.textContent = `${d}/${t}`;
+        el.style.color = d > 0 ? 'var(--accent)' : '';
+      }
+    });
+  }
+
+  function scrollToPhase(id) {
+    const el = document.getElementById('phase-' + id);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  // ─── SAVE/LOAD ───
+  function saveState() {
+    const s = {};
+    document.querySelectorAll('.task-check').forEach((el, i) => {
+      s['t' + i] = el.classList.contains('checked');
+    });
+    s.notes = document.getElementById('projectNotes').value;
+    localStorage.setItem('roadmap_v2', JSON.stringify(s));
+  }
+
+  function loadState() {
+    if (!state) return;
+    document.querySelectorAll('.task-check').forEach((el, i) => {
+      if (state['t' + i]) {
+        el.classList.add('checked');
+        el.nextElementSibling.querySelector('.task-label').classList.add('checked');
+      }
+    });
+    if (state.notes) document.getElementById('projectNotes').value = state.notes;
+  }
+
+  function resetAll() {
+    if (!confirm('¿Resetear todo el progreso?')) return;
+    document.querySelectorAll('.task-check').forEach(el => {
+      el.classList.remove('checked');
+      el.nextElementSibling.querySelector('.task-label').classList.remove('checked');
+    });
+    document.getElementById('projectNotes').value = '';
+    localStorage.removeItem('roadmap_v2');
+    updateAll();
+  }
+
+  document.getElementById('projectNotes').addEventListener('input', saveState);
+
+  init();
+
+  // ─── PWA SERVICE WORKER ───
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .catch(err => console.log('SW error:', err));
+    });
+  }
+</script>
+</body>
+</html>
